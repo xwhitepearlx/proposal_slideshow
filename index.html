@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soulbound Ascent - Project Proposal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="deck" aria-live="polite">
+    <header class="deck-header">
+      <div>
+        <strong>Soulbound Ascent</strong>
+        <span>Project Proposal</span>
+      </div>
+      <div class="deck-controls">
+        <button id="notesToggle" type="button">Notes</button>
+        <button id="prevSlide" type="button" aria-label="Previous slide">Prev</button>
+        <span id="slideCounter">1 / 12</span>
+        <button id="nextSlide" type="button" aria-label="Next slide">Next</button>
+      </div>
+    </header>
+
+    <section class="slide active title-slide" data-title="Title">
+      <div class="hero-mark">SA</div>
+      <p class="eyebrow">Unity PC Vertical Slice Proposal</p>
+      <h1>Soulbound Ascent</h1>
+      <p class="subtitle">A single-player dungeon auto-battler strategy game</p>
+      <div class="meta-grid">
+        <div><span>Team</span><strong>3 Members</strong></div>
+        <div><span>Engine</span><strong>Unity</strong></div>
+        <div><span>Platform</span><strong>PC</strong></div>
+        <div><span>Scope</span><strong>Semester MVP</strong></div>
+      </div>
+      <aside class="speaker-notes">
+        Open with the one-sentence pitch: the player is the Master, winning through preparation rather than reflexes.
+      </aside>
+    </section>
+
+    <section class="slide" data-title="Introduction">
+      <p class="eyebrow">Introduction</p>
+      <h2>Victory Comes From Preparation</h2>
+      <div class="two-column">
+        <div>
+          <p>
+            <strong>Soulbound Ascent</strong> is a single-player strategy game where the player manages a town below a dangerous tower.
+          </p>
+          <p>
+            The player summons raw heroes, trains them into jobs, assigns squads, prepares items, deploys a formation, and watches battles resolve automatically.
+          </p>
+        </div>
+        <div class="callout">
+          <h3>Player Fantasy</h3>
+          <p>The player is not an action fighter. The player is a Master, strategist, roster manager, and expedition planner.</p>
+        </div>
+      </div>
+      <aside class="speaker-notes">
+        Emphasize that this is intentionally not an action RPG. The core interaction is planning and consequence management.
+      </aside>
+    </section>
+
+    <section class="slide" data-title="Background">
+      <p class="eyebrow">Background Research</p>
+      <h2>Genre Foundation</h2>
+      <div class="cards">
+        <article>
+          <h3>Auto-Battlers</h3>
+          <p>Players draft or assemble units, deploy a team, and then battles resolve automatically.</p>
+        </article>
+        <article>
+          <h3>Squad Strategy</h3>
+          <p>Inspired by tactical RPGs where heroes bring different troop or squad types into combat.</p>
+        </article>
+        <article>
+          <h3>Tower Survival</h3>
+          <p>Progression is built around repeated floors, scarce resources, hero loss, and recovery decisions.</p>
+        </article>
+      </div>
+      <div class="source-strip">
+        <span>Research references:</span>
+        <a href="https://teamfighttactics.leagueoflegends.com/en-us/">Teamfight Tactics official site</a>
+        <a href="https://teamfighttactics.leagueoflegends.com/en-gb/news/game-updates/what-is-teamfight-tactics/">Riot auto-battler explanation</a>
+        <a href="https://unity.com/products/unity-engine">Unity Engine</a>
+      </div>
+      <aside class="speaker-notes">
+        Briefly define auto-battler for anyone unfamiliar with the genre. Avoid over-explaining commercial references.
+      </aside>
+    </section>
+
+    <section class="slide" data-title="Opportunity">
+      <p class="eyebrow">Design Opportunity</p>
+      <h2>A Campaign Auto-Battler</h2>
+      <div class="comparison">
+        <div>
+          <h3>Typical Auto-Battler</h3>
+          <ul>
+            <li>PvP or match-based</li>
+            <li>Short-term unit economy</li>
+            <li>Run resets after a match</li>
+            <li>Fast competitive pacing</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Our Version</h3>
+          <ul>
+            <li>Single-player campaign</li>
+            <li>Persistent heroes</li>
+            <li>Town and roster progression</li>
+            <li>Hero death, revival, and consequences</li>
+          </ul>
+        </div>
+      </div>
+      <p class="statement">Goal: combine auto-battler clarity with RPG-style hero attachment and tower survival pressure.</p>
+      <aside class="speaker-notes">
+        This slide explains why the project is not simply a clone of TFT. The core change is persistent campaign pressure.
+      </aside>
+    </section>
+
+    <section class="slide" data-title="Player Role">
+      <p class="eyebrow">Player Role</p>
+      <h2>The Master Controls Preparation</h2>
+      <div class="role-grid">
+        <div class="role-card good">
+          <h3>The Player Does</h3>
+          <ul>
+            <li>Train heroes</li>
+            <li>Assign squads</li>
+            <li>Choose items and buffs</li>
+            <li>Deploy formations</li>
+            <li>Inspect battle outcomes</li>
+          </ul>
+        </div>
+        <div class="role-card bad">
+          <h3>The Player Does Not</h3>
+          <ul>
+            <li>Manually attack</li>
+            <li>Dodge in real time</li>
+            <li>Control physics movement</li>
+            <li>Micromanage every second</li>
+            <li>Use multiplayer economy systems</li>
+          </ul>
+        </div>
+      </div>
+      <aside class="speaker-notes">
+        Use this to reassure about scope. The game avoids action mechanics and physics-heavy implementation.
+      </aside>
+    </section>
+
+    <section class="slide" data-title="Core Loop">
+      <p class="eyebrow">Core Gameplay Flow</p>
+      <h2>Town To Tower Loop</h2>
+      <div class="flow">
+        <div>Town Management</div>
+        <div>Summon / Train Heroes</div>
+        <div>Choose Jobs, Squads, Items</div>
+        <div>Review Floor Threat</div>
+        <div>Deploy Formation</div>
+        <div>Auto Battle</div>
+        <div>Results: XP, Death, Rewards</div>
+        <div>Climb or Defend</div>
+      </div>
+      <aside class="speaker-notes">
+        Make clear that each phase can be built independently. This is important for the timeline.
+      </aside>
+    </section>
+
+    <section class="slide" data-title="Battle System">
+      <p class="eyebrow">Battle System</p>
+      <h2>Automated Combat, Readable Decisions</h2>
+      <div class="arena-diagram" aria-label="Battle diagram">
+        <div class="enemy-row">Enemy Formation</div>
+        <div class="battle-space">Automated Movement + Skills</div>
+        <div class="player-row">Player Deployment</div>
+      </div>
+      <ul class="feature-list">
+        <li>Unity tactical arena with top-down or isometric camera.</li>
+        <li>Hidden grid or formation-slot logic for reliable positioning.</li>
+        <li>Player deploys before combat; battle resolves automatically.</li>
+        <li>Pause is inspection-only: view stats, targets, buffs, and debuffs.</li>
+        <li>Movement uses simple position/path logic, not physics-heavy rigidbody simulation.</li>
+      </ul>
+      <aside class="speaker-notes">
+        Mention the browser prototype as proof that combat can be logic-driven. The Unity version can preserve that model.
+      </aside>
+    </section>
+
+    <section class="slide" data-title="Heroes">
+      <p class="eyebrow">Hero System</p>
+      <h2>Raw Heroes Become Specialized Units</h2>
+      <div class="pipeline">
+        <div>Raw Flame Hero</div>
+        <span>-></span>
+        <div>Train As Warrior</div>
+        <span>-></span>
+        <div>Choose Squad</div>
+        <span>-></span>
+        <div>Deploy</div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Job</th>
+            <th>Role</th>
+            <th>Example Squad Choice</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Warrior</td><td>Frontline damage</td><td>Swordsmen or Duelists</td></tr>
+          <tr><td>Guardian</td><td>Tank/protector</td><td>Shield Guard or Spearmen</td></tr>
+          <tr><td>Archer</td><td>Ranged damage</td><td>Bowmen or Crossbowmen</td></tr>
+          <tr><td>Mage</td><td>Magic damage</td><td>Fire Circle or Frost Circle</td></tr>
+          <tr><td>Healer</td><td>Support</td><td>Clerics or Acolytes</td></tr>
+        </tbody>
+      </table>
+      <aside class="speaker-notes">
+        Explain that summoning gives potential, while training gives player agency and reduces RNG frustration.
+      </aside>
+    </section>
+
+    <section class="slide" data-title="Win Loss">
+      <p class="eyebrow">Goals And Failure</p>
+      <h2>How The Player Wins Or Loses</h2>
+      <div class="three-column">
+        <div class="callout">
+          <h3>Win</h3>
+          <p>Clear the vertical-slice tower floors and defeat the final encounter.</p>
+        </div>
+        <div class="callout">
+          <h3>Lose</h3>
+          <p>Allow tower pressure to reach the homebase and fail the town defense.</p>
+        </div>
+        <div class="callout">
+          <h3>Consequences</h3>
+          <p>Heroes can fall, become revivable souls, lose equipment access, or permanently die.</p>
+        </div>
+      </div>
+      <ul class="feature-list">
+        <li>Fallen heroes can be revived at the Shrine before their souls expire.</li>
+        <li>Permanent death increases Tower Malice, making future pressure more dangerous.</li>
+        <li>Equipment may be locked after a full party wipe until the floor is cleared.</li>
+      </ul>
+      <aside class="speaker-notes">
+        Keep this high level. The professor needs to understand stakes, not every edge-case rule.
+      </aside>
+    </section>
+
+    <section class="slide" data-title="MVP Scope">
+      <p class="eyebrow">MVP Scope Control</p>
+      <h2>What We Will Deliver</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>MVP Target</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Engine</td><td>Unity</td></tr>
+          <tr><td>Platform</td><td>PC</td></tr>
+          <tr><td>Floors</td><td>3-5 handcrafted encounters</td></tr>
+          <tr><td>Party</td><td>Up to 4 deployed heroes</td></tr>
+          <tr><td>Jobs</td><td>Warrior, Guardian, Archer, Mage, Healer</td></tr>
+          <tr><td>Town</td><td>Menu-based hub for training, equipment, items, and revival</td></tr>
+          <tr><td>Art</td><td>Customized prototype assets with documented sources</td></tr>
+        </tbody>
+      </table>
+      <p class="statement">Not in MVP: multiplayer, open world, large hero roster, procedural dungeon generation, or advanced physics.</p>
+      <aside class="speaker-notes">
+        This is the credibility slide. State that scope control is the main production strategy.
+      </aside>
+    </section>
+
+    <section class="slide" data-title="Timeline">
+      <p class="eyebrow">Timeline And Deliverables</p>
+      <h2>Four-Month Semester Plan</h2>
+      <div class="timeline">
+        <div>
+          <h3>Month 1</h3>
+          <p>Core combat prototype: deployable heroes, enemies, auto battle, win/loss.</p>
+        </div>
+        <div>
+          <h3>Month 2</h3>
+          <p>Hero and town systems: roster, training, squad choice, XP, basic save.</p>
+        </div>
+        <div>
+          <h3>Month 3</h3>
+          <p>Content and consequences: 3-5 floors, equipment, items, revival, enemies.</p>
+        </div>
+        <div>
+          <h3>Month 4</h3>
+          <p>Polish: UI, balance, assets, audio, bug fixing, final presentation build.</p>
+        </div>
+      </div>
+      <div class="deliverables">
+        <strong>Final deliverables:</strong>
+        <span>Playable Unity build</span>
+        <span>Source project</span>
+        <span>Gameplay demo</span>
+        <span>Documentation</span>
+        <span>Asset/attribution log</span>
+      </div>
+      <aside class="speaker-notes">
+        If time is limited, say the first milestone is the most important: prove auto battle before adding content.
+      </aside>
+    </section>
+
+    <section class="slide" data-title="Risks">
+      <p class="eyebrow">Team Plan And Risks</p>
+      <h2>Production Plan For 3 Members</h2>
+      <div class="two-column">
+        <table>
+          <thead>
+            <tr><th>Role</th><th>Responsibility</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Member 1</td><td>Combat systems, unit AI, battle logic</td></tr>
+            <tr><td>Member 2</td><td>UI, town menus, roster progression</td></tr>
+            <tr><td>Member 3</td><td>Content, assets, balancing, presentation</td></tr>
+          </tbody>
+        </table>
+        <table>
+          <thead>
+            <tr><th>Risk</th><th>Mitigation</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Scope too large</td><td>Lock MVP to 3-5 floors</td></tr>
+            <tr><td>Asset workload</td><td>Use documented customized prototype assets</td></tr>
+            <tr><td>Unity learning curve</td><td>Start with simple scenes and no physics-heavy mechanics</td></tr>
+            <tr><td>Auto-battle unclear</td><td>Add pause inspection, combat log, clear UI</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="closing">Our goal is a focused vertical slice proving the core strategy loop, not a full commercial RPG.</p>
+      <aside class="speaker-notes">
+        Close by returning to feasibility: small scope, clear roles, Unity, limited systems, playable deliverable.
+      </aside>
+    </section>
+  </main>
+
+  <script src="slides.js"></script>
+</body>
+</html>
